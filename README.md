@@ -1,11 +1,11 @@
-# first-code — a mesma lição, quatro linguagens, um traço
+# first-code — a mesma lição, seis linguagens, um traço
 
 Um currículo de programação visual: **cinco lições** com uma progressão de
-conceitos, implementadas em **Pascal, Logo, Scratch e Blockly** — que têm de
+conceitos, implementadas em **Pascal, Modula-2, Logo, Scratch, Blockly e Smalltalk** — que têm de
 produzir **o mesmo traço de tartaruga**, byte a byte, verificado por script.
 
-> **Status:** **as 5 linguagens previstas**, com **39 testes**. Pascal, Logo,
-> Scratch, Blockly e Smalltalk estão completos e produzem traço idêntico.
+> **Status:** **6 linguagens** (as 5 previstas mais Modula-2), com **49
+> testes**. Todas produzem traço idêntico, byte a byte.
 
 ## Por que isto não é enchimento de portfólio
 
@@ -291,6 +291,101 @@ ramifica não fica natural sem reintroduzir procedimento com parâmetro — isto
 > (evento, iteração, paralelismo) e conceitos que não ensinam bem (recursão
 > que ramifica). O currículo tem várias linguagens porque nenhuma cobre tudo,
 > e a lição 5 é onde isso fica **medido** em vez de opinado.
+
+## `modula2/` — o que Wirth escreveu **depois** do Pascal, para ensinar
+
+O Modula-2 (1978) é literalmente a linguagem que Niklaus Wirth escreveu depois
+do Pascal (1970), na ETH Zurique, **para ensinar**. Este projeto já tem Pascal
+— então o par não é "mais uma linguagem": é a **progressão de conceitos do
+próprio currículo**, aplicada ao projetista em vez do aluno.
+
+As cinco lições saíram idênticas à referência na primeira execução.
+
+### O que Wirth mudou, medido no compilador
+
+Cada item abaixo é uma afirmação sobre o `gm2`, e
+[`modula2/afirmacoes.sh`](modula2/afirmacoes.sh) **mede todas** — porque a
+primeira versão do cabeçalho tinha **uma errada**.
+
+| afirmação | o `gm2` |
+|---|---|
+| `END` com o nome errado | **recusa** |
+| chamar `frente` tendo definido `Frente` | **recusa** (o Pascal **não** distingue) |
+| dois `FROM ... IMPORT` do mesmo nome | **recusa** — `name clash` |
+| `RETURN` sem valor numa função com resultado | **recusa** |
+| `RETURN` com valor num procedimento sem resultado | **recusa** |
+| `/` sobre `INTEGER` | **compila** |
+
+Os quatro primeiros são o ponto do Modula-2: **todo bloco fecha com o nome e o
+compilador confere**. É a resposta de Wirth ao erro mais comum do Pascal —
+`begin`/`end` desbalanceados que compilam e fecham o bloco no lugar errado.
+
+E o `name clash` merece nota: em Modula-2 importar o mesmo nome de dois módulos
+é **erro de compilação**, não sombreamento silencioso. É o que um
+`using namespace` do C++ ou um `import *` do Python fariam calados. O
+`licoes.mod` importa o `FIO` **qualificado** por isso: o `WriteString` dele
+colide com o do `StrIO`.
+
+### A afirmação que eu errei, e por que a verdade é pior
+
+Eu escrevi no cabeçalho:
+
+> "No Modula-2 o `/` sobre INTEGER é **erro de tipo**, não divisão com
+> truncamento silencioso: a linguagem obriga a escolher `DIV`."
+
+**É falso.** Medido:
+
+```
+360 DIV 7 = 51
+360 /   7 = 51      <-- compila, sem aviso nenhum
+```
+
+Transportei a regra do Pascal — onde `/` sobre inteiro dá `Real` e atribuir a
+um inteiro falha — e não conferi.
+
+E a verdade é **pior para uma linguagem de ensino** que a minha afirmação
+falsa: o operador que o aluno escreve **por instinto** trunca em silêncio, e
+nada no código nem no compilador avisa. O `licoes.mod` usa `DIV` porque é
+explícito, **não** porque a alternativa falharia.
+
+A suíte agora **exige** `360 / 7 = 51`, para que uma versão futura do `gm2`
+que passe a avisar **mude a cor do teste** em vez de deixar o README errado.
+
+### E os negativos divergem de outra linguagem deste portfólio
+
+```
+-7 DIV 2 = -3      trunca para zero, não piso
+-7 MOD 2 = -1      sinal do dividendo
+```
+
+O `-7 MOD 2 = -1` **discorda do Algol 68** do `p13-legacy-bridge`, onde o mesmo
+`MOD` dá **`1`** (sempre não-negativo), e **concorda** com o C e com o `SMOD`
+da EVM. Três linguagens da mesma família estruturada, três respostas.
+
+**Nenhuma das cinco lições usa número negativo** — então a suíte nunca
+encostaria nisso por conta própria. Está medido porque foi procurado.
+
+### O achado de empacotamento: a biblioteca em cinco dialetos paralelos
+
+```
+/usr/lib/gcc/x86_64-linux-gnu/15/m2/m2pim    <- o livro de Wirth
+                                   m2iso    <- a norma ISO 10514
+                                   m2log    <- compatibilidade Logitech
+                                   m2min    <- mínima
+                                   m2cor    <- co-rotinas
+```
+
+E os módulos **não são os mesmos**: `NumberIO` está em `m2pim`, `WholeStr` em
+`m2iso`, `Conversions` em `m2log` — e converter texto em inteiro tem nome,
+assinatura e módulo **diferentes** em cada um.
+
+Não é desleixo do empacotador: é a **fragmentação histórica do Modula-2**
+tornada concreta em nome de diretório. A norma ISO saiu em **1996**, dezoito
+anos depois da linguagem, e até lá cada implementação fez a sua.
+
+O `licoes.mod` usa PIM (o padrão do `gm2` e o do livro) e **nenhuma conversão
+de biblioteca**: o argumento é um dígito lido à mão, porque uma conversão
+genérica aceitaria `" +3"` como lição 3 — e a suíte exige que isso falhe.
 
 ## Rodando
 

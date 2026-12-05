@@ -237,6 +237,74 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+secao 'modula2/ — o que Wirth escreveu DEPOIS do Pascal, para ensinar'
+
+# O Modula-2 (1978) e a linguagem que Niklaus Wirth escreveu depois do Pascal
+# (1970), na ETH, para ensinar. Este projeto ja tem Pascal -- entao o par nao e
+# "mais uma linguagem": e a progressao de conceitos do proprio curriculo,
+# aplicada ao projetista em vez do aluno.
+if ! tem gm2; then
+    pula 'gm2 ausente: sudo apt-get install --no-install-recommends gm2'
+else
+    if gm2 -o modula2/bin_licoes modula2/licoes.mod >/dev/null 2>&1        && [ -x modula2/bin_licoes ]; then
+        passa 'o Modula-2 compila'
+    else
+        falha 'o Modula-2 não compila'
+        gm2 -o modula2/bin_licoes modula2/licoes.mod 2>&1             | grep -i error | head -3 | sed 's/^/        /'
+    fi
+
+    if [ -x modula2/bin_licoes ]; then
+        for n in 1 2 3 4 5; do
+            compara Modula-2 "$n" ./modula2/bin_licoes "$n"
+        done
+
+        # Licao fora de 1..5, e argumento ausente.
+        if ! ./modula2/bin_licoes 9 >/dev/null 2>&1; then
+            passa 'lição inválida é recusada'
+        else
+            falha 'lição 9 foi aceita'
+        fi
+
+        # O argumento e lido A MAO, um digito, sem conversao de biblioteca:
+        # uma conversao generica aceitaria " +3" como 3, e um argumento
+        # invalido que escorrega e pior que um que estoura.
+        if ! ./modula2/bin_licoes ' +3' >/dev/null 2>&1            && ! ./modula2/bin_licoes 03 >/dev/null 2>&1; then
+            passa 'argumento com espaço, sinal ou zero à esquerda é recusado'
+        else
+            falha 'a leitura do argumento aceita mais que um dígito'
+        fi
+    fi
+
+    # AS AFIRMACOES SOBRE A LINGUAGEM, MEDIDAS.
+    #
+    # O cabecalho de licoes.mod compara Modula-2 com Pascal, e cada item e uma
+    # afirmacao sobre o compilador. A primeira versao tinha UMA ERRADA: eu
+    # escrevi que `/` sobre INTEGER era erro de tipo, transportando a regra do
+    # Pascal. Ele compila, sem aviso, e trunca igual ao `DIV`.
+    #
+    # Entao as afirmacoes sao medidas, uma por programa minimo.
+    saida_afirma=$(bash modula2/afirmacoes.sh 2>&1); ret_afirma=$?
+    if [ $ret_afirma -eq 0 ]; then
+        printf '%s
+' "$saida_afirma" | grep -E '^ +-? *[0-9]+ +(DIV|/|MOD) '             | sed 's/^/      /'
+        passa 'as 6 afirmações sobre a linguagem conferem com o gm2'
+    else
+        falha 'uma afirmação sobre a linguagem não confere com o compilador'
+        printf '%s
+' "$saida_afirma" | grep FALHA | head -3             | sed 's/^/        /'
+    fi
+
+    # O `/` que compila e trunca em silencio e um achado, nao um detalhe: e o
+    # operador que o aluno escreve por instinto. Exigido explicitamente para
+    # que uma versao futura do gm2 que passe a avisar MUDE a cor do teste.
+    if printf '%s' "$saida_afirma" | grep -q '360 /   7 = 51'; then
+        passa 'o `/` sobre INTEGER trunca em silêncio: 360/7 = 51, igual ao DIV'
+    else
+        falha 'o comportamento do `/` sobre INTEGER mudou'
+    fi
+fi
+
+# ---------------------------------------------------------------------------
 secao 'smalltalk/ — o objeto vivo, e o que a imagem removeu'
 
 # O Pharo nao tem pacote no Ubuntu: `gnu-smalltalk` saiu do Debian, e
