@@ -20,7 +20,7 @@ jobs:
           # ucblogo precisa de xvfb: o pacote e build so grafico, e sem
           # display ele nao escreve nada em stdout -- nem --help -- e sai
           # com codigo 0. Ver o README.
-          sudo apt-get install -y -qq fp-compiler ucblogo xvfb nodejs npm
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install --no-install-recommends -y -qq fp-compiler ucblogo xvfb nodejs npm < /dev/null
           fpc -iV
           node --version
 
