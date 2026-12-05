@@ -1,5 +1,71 @@
 # first-code — a mesma lição, seis linguagens, um traço
 
+<!-- APRESENTACAO: gerado por p12-toolbelt/lua/apresenta.lua -->
+
+## Sobre este repositório
+
+Este é **um de catorze repositórios** de um portfólio cuja finalidade é demonstrar
+domínio do **maior número possível de linguagens de programação** — hoje
+**102 linguagens distintas**, e cada uma **verificada por execução**, não
+por aparecer numa lista.
+
+O que isso quer dizer, concretamente: nenhuma linguagem entra na contagem
+por ter um arquivo no repositório. Ela entra quando existe uma suíte que a
+**roda** e compara o resultado com uma referência independente — e quando
+essa suíte passa na integração contínua, numa máquina limpa. São
+**121 de 132** itens feitos no conjunto.
+
+O índice — o plano dos catorze projetos, o ambiente completo e a contagem
+auditável — está em
+**[poliglota](https://github.com/Brunowdgaster/poliglota)**.
+
+### As seis linguagens deste projeto
+
+- **Blockly**
+- **Logo**
+- **Modula-2**
+- **Pascal**
+- **Scratch**
+- **Smalltalk**
+
+### As ferramentas usadas, e por quê
+
+A mesma lição, seis linguagens, pensada para quem está começando — e as
+ferramentas foram escolhidas por **clareza pedagógica**, não por modernidade.
+`ucblogo` dá Logo com gráficos de tartaruga (e `xvfb` permite renderizar
+**sem monitor**, na CI), `fp-compiler` dá Pascal, `gm2` dá **GNU Modula-2** —
+a linguagem desenhada *para ensinar* estrutura — e `nodejs`/`npm` dão o
+JavaScript que o aluno encontrará depois.
+
+O `xvfb` é o detalhe que torna isso verificável: sem ele, "o Logo desenha" é
+uma afirmação sobre uma janela que ninguém viu.
+
+Toda ferramenta instalada para este portfólio está registrada no
+**[AMBIENTE.md](https://github.com/Brunowdgaster/poliglota/blob/main/AMBIENTE.md)**
+do índice — com versão, tamanho em disco, **o comando que a desinstala**
+e o motivo de ela existir. **Nada foi pago**: a regra declarada do
+portfólio é usar apenas o que é gratuito e sem cadastro.
+
+### Como foi desenvolvido
+
+Seis implementações da mesma lição, com uma trilha de leitura para quem
+nunca programou — e a verificação é a mesma dos outros treze repositórios,
+sem desconto por ser material introdutório.
+
+A razão de existir é dizer o que linguagem de ensino resolve e o que ela
+esconde: a tartaruga do Logo ensina coordenadas e repetição sem sintaxe no
+caminho, e o Modula-2 obriga a declarar o que o Python deixa implícito. São
+decisões de projeto de **linguagem**, não acidentes — e o repositório as
+nomeia.
+
+O método é o mesmo nos catorze repositórios: **a afirmação
+vem sempre com o comando que a verifica**. Quando uma ferramenta falta, a
+suíte diz `pulado` em vez de passar em silêncio — e a variável de
+ambiente **`P14_EXIGE=1`** transforma pulo em falha, que é o modo que a
+integração contínua usa. *Verde porque a ferramenta faltou* não é verde.
+
+<!-- FIM APRESENTACAO -->
+
 Um currículo de programação visual: **cinco lições** com uma progressão de
 conceitos, implementadas em **Pascal, Modula-2, Logo, Scratch, Blockly e Smalltalk** — que têm de
 produzir **o mesmo traço de tartaruga**, byte a byte, verificado por script.
