@@ -4,10 +4,33 @@
 
 ## Sobre este repositório — **P14 de 14**
 
-Este é o **projeto P14 — `first-code`**, o décimo quarto de **catorze** repositórios de um
-portfólio cuja finalidade é demonstrar domínio do **maior número possível
-de linguagens de programação** — hoje **102 linguagens distintas**, e cada
+### O que este projeto faz
+
+**Como se ensina alguém a programar pela primeira vez.**
+
+A ideia é antiga e boa: dar à pessoa uma **tartaruga** que anda e desenha na
+tela. "Ande 100 passos, vire 90 graus, repita 4 vezes" desenha um quadrado — e
+a pessoa aprende repetição e coordenadas **sem gastar atenção com sintaxe**.
+
+Aqui há cinco lições com essa progressão, e cada uma é escrita em **seis
+linguagens criadas para ensinar**, separadas por quarenta anos de história —
+de uma dos anos 1960 às de arrastar blocos com o mouse, de hoje.
+
+As seis têm de produzir **o mesmo desenho**, conferido por programa.
+
+E o repositório diz o que cada uma resolve **e o que ela esconde**: a tartaruga
+ensina sem atrapalhar, mas certas linguagens obrigam a declarar coisas que
+outras deixam implícitas — e isso é decisão de projeto, não acidente.
+
+### Por que ele existe
+
+Este é o **projeto P14 — `first-code`**, o décimo quarto de **catorze projetos** de um portfólio
+cuja finalidade é demonstrar domínio do **maior número possível de
+linguagens de programação** — hoje **102 linguagens distintas**, e cada
 uma **verificada por execução**, não por aparecer numa lista.
+
+São catorze projetos em **quinze repositórios**: o décimo quinto é o **índice**, que guarda o
+plano, o ambiente e a contagem do conjunto — e não é um projeto.
 
 O que isso quer dizer, concretamente: nenhuma linguagem entra na contagem
 por ter um arquivo no repositório. Ela entra quando existe uma suíte que a
